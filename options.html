@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>双语划词翻译设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="mark">译</div>
+      <div><h1>双语划词翻译</h1><p>选中英文，按空格，同时获得中文和日文。</p></div>
+    </header>
+
+    <section>
+      <h2>翻译服务</h2>
+      <label class="provider"><input type="radio" name="provider" value="mymemory"><span><b>免费免密钥</b><small>开箱即用，适合先体验；可能存在速度或额度限制。</small></span></label>
+      <label class="provider"><input type="radio" name="provider" value="deepl"><span><b>DeepL API</b><small>需要 API 密钥，稳定性和翻译质量更好。</small></span></label>
+      <div class="fields" data-for="deepl">
+        <label>DeepL API 密钥<input id="deeplKey" type="password" autocomplete="off" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx:fx"></label>
+        <label>套餐<select id="deeplPlan"><option value="free">API Free</option><option value="pro">API Pro</option></select></label>
+      </div>
+      <label class="provider"><input type="radio" name="provider" value="azure"><span><b>Microsoft Azure Translator</b><small>需要 Azure Translator 密钥和资源区域。</small></span></label>
+      <div class="fields" data-for="azure">
+        <label>Azure 密钥<input id="azureKey" type="password" autocomplete="off" placeholder="Subscription key"></label>
+        <label>资源区域<input id="azureRegion" type="text" placeholder="例如 japaneast"></label>
+      </div>
+    </section>
+
+    <section class="tips"><h2>使用方法</h2><ol><li>在普通网页中选中英文单词或短句。</li><li>按一次空格键。</li><li>在选区旁查看中文和日文；按 Esc 关闭。</li></ol><p>为避免影响输入，插件不会在输入框、文本编辑器或可编辑区域中触发。最多翻译 500 个字符。</p></section>
+    <div class="actions"><button id="save">保存设置</button><span id="status" role="status"></span></div>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

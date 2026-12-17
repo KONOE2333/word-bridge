@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "双语划词翻译 Word Bridge",
+  "version": "1.0.0",
+  "description": "选中英文后按空格，在原文旁同时显示中文和日文翻译。",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://api.mymemory.translated.net/*",
+    "https://api-free.deepl.com/*",
+    "https://api.deepl.com/*",
+    "https://api.cognitive.microsofttranslator.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html",
+  "action": {
+    "default_title": "双语划词翻译设置"
+  }
+}
